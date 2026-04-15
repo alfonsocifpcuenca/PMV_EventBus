@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -25,7 +26,8 @@ public class OutputComponent : MonoBehaviour
 
     private void AddText(GameEventBase parameteres)
     {
+        DateTime now = DateTime.Now;
         TestEvent data = (TestEvent)parameteres;
-        this._textMeshProUGUI.text += $"\n{data.Message}";
+        this._textMeshProUGUI.text += $"\n[{now}] {data.Message}";
     }
 }
